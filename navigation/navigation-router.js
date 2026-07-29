@@ -4,6 +4,8 @@
  */
 
 import { Utils } from './navigation-utilities.js';
+import { ProductRegistry } from '../src/product/product-registry.js';
+import { COLLECTIONS_CONFIG } from '../src/collections/collections-config.js';
 
 export class NavigationRouter {
     static instances = new WeakMap();
@@ -187,24 +189,24 @@ export class NavigationRouter {
                             <a href="/product/${name.toLowerCase()}-necklace-1" class="btn-product-view">View Creation</a>
                         </div>
                     </div>
-                    <div class="product-item-card" data-route="/product/${name.toLowerCase()}-bangle-2">
+                    <div class="product-item-card" data-route="/product/${name.toLowerCase()}-kada-1">
                         <div class="product-card-visual" style="position: relative; overflow: hidden;">
                             <img src="${imgKada}" alt="${altKada}" class="product-card-img" style="width:100%; height:100%; object-fit:cover; object-position:center; display:block;" loading="lazy" decoding="async" />
                         </div>
                         <div class="product-card-desc">
                             <h4>Classic ${name} Kadas</h4>
                             <p>Hand-carved Gold Embellishment</p>
-                            <a href="/product/${name.toLowerCase()}-bangle-2" class="btn-product-view">View Creation</a>
+                            <a href="/product/${name.toLowerCase()}-kada-1" class="btn-product-view">View Creation</a>
                         </div>
                     </div>
-                    <div class="product-item-card" data-route="/product/${name.toLowerCase()}-ring-3">
+                    <div class="product-item-card" data-route="/product/${name.toLowerCase()}-ring-1">
                         <div class="product-card-visual" style="position: relative; overflow: hidden;">
                             <img src="${imgRing}" alt="${altRing}" class="product-card-img" style="width:100%; height:100%; object-fit:cover; object-position:center; display:block;" loading="lazy" decoding="async" />
                         </div>
                         <div class="product-card-desc">
                             <h4>Imperial ${name} Ring</h4>
                             <p>Stunning centerpiece design</p>
-                            <a href="/product/${name.toLowerCase()}-ring-3" class="btn-product-view">View Creation</a>
+                            <a href="/product/${name.toLowerCase()}-ring-1" class="btn-product-view">View Creation</a>
                         </div>
                     </div>
                 </div>
@@ -667,8 +669,97 @@ export class NavigationRouter {
             keywords: 'product details, jewelry weight, certificate details',
             breadcrumb: 'Product'
         }, (route) => {
-            const prodId = route.params.id || 'signature-necklace';
-            const name = prodId.split('-').map(w => w.toUpperCase()).join(' ');
+            const rawParam = (route.params.id || 'signature-necklace').trim();
+            const registry = ProductRegistry.getInstance();
+
+            // 1. Primary lookup in ProductRegistry by ID, slug, or SKU
+            let product = registry.getById(rawParam) || registry.getBySlug(rawParam) || registry.getBySku(rawParam);
+
+            // 2. Fallback lookup in COLLECTIONS_CONFIG products
+            if (!product && COLLECTIONS_CONFIG.products) {
+                product = COLLECTIONS_CONFIG.products.find(p => p.id === rawParam || p.slug === rawParam || p.sku === rawParam);
+            }
+
+            // 3. Fallback normalized matching
+            if (!product) {
+                const norm = rawParam.toLowerCase();
+                const pool = [...registry.getAll(), ...(COLLECTIONS_CONFIG.products || [])];
+                product = pool.find(p => {
+                    const pSlug = (p.slug || '').toLowerCase();
+                    const pId = (p.id || '').toLowerCase();
+                    const pSku = (p.sku || '').toLowerCase();
+                    const pTitle = (p.title || '').toLowerCase();
+                    return pSlug === norm || pId === norm || pSku === norm || norm.includes(pSlug) || pSlug.includes(norm) || norm.includes(pId) || pTitle.includes(norm);
+                });
+            }
+
+            // 4. Dynamic category mapping if route param is a generated name
+            if (!product) {
+                const norm = rawParam.toLowerCase();
+                let img = 'src/assets/collections/royal-gold.jpg';
+                let title = rawParam.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+                let metal = '24K Hallmarked Solid Gold';
+                let weight = '48.50 grams';
+                let cert = '100% BIS Hallmarked & Certified';
+                let sku = `MIRA-${rawParam.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10)}`;
+                let desc = 'Handcrafted fine luxury ornament forged in pure hallmarked gold by Mira Jewellers.';
+
+                if (norm.includes('bridal') && norm.includes('necklace')) {
+                    img = 'src/assets/bridal/signature-bridal-necklace.jpg';
+                    title = 'Bridal Necklace 1';
+                    metal = '24K Yellow Gold';
+                    weight = '92.0 grams';
+                } else if (norm.includes('bridal') && (norm.includes('kada') || norm.includes('bangle'))) {
+                    img = 'src/assets/bridal/classic-bridal-kadas.jpg';
+                    title = 'Bridal Kada 1';
+                    metal = '24K Solid Gold';
+                    weight = '68.5 grams';
+                } else if (norm.includes('bridal') && norm.includes('ring')) {
+                    img = 'src/assets/bridal/imperial-bridal-ring.png';
+                    title = 'Bridal Ring 1';
+                    metal = '950 Platinum & 18K Rose Gold';
+                    weight = '8.4 grams';
+                } else if (norm.includes('gold') && norm.includes('necklace')) {
+                    img = 'src/assets/collections/signature-gold-necklace.jpg';
+                    title = 'Gold Necklace 1';
+                    metal = '22K Yellow Gold';
+                    weight = '48.0 grams';
+                } else if (norm.includes('gold') && (norm.includes('kada') || norm.includes('bangle'))) {
+                    img = 'src/assets/collections/classic-gold-kadas.jpg';
+                    title = 'Gold Kada 1';
+                    metal = '24K Solid Gold';
+                    weight = '46.5 grams';
+                } else if (norm.includes('gold') && norm.includes('ring')) {
+                    img = 'src/assets/collections/imperial-gold-ring.jpg';
+                    title = 'Gold Ring 1';
+                    metal = '22K Yellow Gold';
+                    weight = '14.8 grams';
+                }
+
+                product = {
+                    id: rawParam,
+                    sku: sku,
+                    title: title,
+                    description: desc,
+                    metal: metal,
+                    weight: weight,
+                    certification: cert,
+                    image: img
+                };
+            }
+
+            let img = product.image || '/src/assets/collections/royal-gold.jpg';
+            if (img && !img.startsWith('/') && !img.startsWith('http') && !img.startsWith('data:')) {
+                img = '/' + img;
+            }
+            const title = product.title || 'Mira Fine Jewelry Creation';
+            const desc = product.description || product.shortDescription || product.subtitle || 'Handcrafted fine jewellery creation by Mira Jewellers.';
+            const designId = product.sku || (product.id ? product.id.toUpperCase() : 'MIRA-CREATION');
+            const metal = product.metal || '24K Hallmarked Solid Gold';
+            const weight = typeof product.weight === 'object' ? `${product.weight.gross || product.weight.netGold || 15.0} grams` : (product.weight || '48.50 grams');
+            const cert = product.certification || '100% BIS Hallmarked & GIA Certified';
+            const priceFormatted = product.price ? `₹${Number(product.price).toLocaleString('en-IN')}` : 'Price Upon Consultation';
+
             return `
                 <div class="container page-content-container">
                     <div class="luxury-page-header">
@@ -678,39 +769,40 @@ export class NavigationRouter {
                                 <li><span class="breadcrumb-separator" aria-hidden="true">/</span></li>
                                 <li><a href="/collections" class="breadcrumb-link">Collections</a></li>
                                 <li><span class="breadcrumb-separator" aria-hidden="true">/</span></li>
-                                <li><span class="breadcrumb-current" aria-current="page">${name}</span></li>
+                                <li><span class="breadcrumb-current" aria-current="page">${title}</span></li>
                             </ol>
                         </nav>
                     </div>
                     <div class="product-detail-layout">
                         <div class="product-gallery-side">
                             <div class="product-gallery-box" style="position: relative; height: 420px; border-radius: 4px; overflow: hidden; border: 1px solid rgba(196,154,82,0.2);">
-                                <img src="src/assets/bridal/signature-bridal-necklace.jpg" alt="${name}" style="width: 100%; height: 100%; object-fit: cover;" />
+                                <img src="${img}" alt="${title}" style="width: 100%; height: 100%; object-fit: cover;" />
                             </div>
                         </div>
                         <div class="product-specs-side">
                             <span class="product-tag-category">MIRA HERITAGE PIECE</span>
-                            <h1 class="product-detail-title">${name}</h1>
-                            <div class="product-price-label">Price Upon Consultation</div>
+                            <h1 class="product-detail-title">${title}</h1>
+                            <div class="product-price-label">${priceFormatted}</div>
                             <div class="luxury-gold-divider" style="margin-inline: 0;"></div>
+                            <p class="product-detail-description" style="margin-bottom: 20px; line-height: 1.6; color: rgba(255,255,255,0.8);">${desc}</p>
                             
                             <table class="specs-table">
                                 <tbody>
                                     <tr>
                                         <td>Design ID</td>
-                                        <td>MIRA-${prodId.toUpperCase().slice(0, 8)}</td>
+                                        <td>${designId}</td>
                                     </tr>
                                     <tr>
                                         <td>Metal Type</td>
-                                        <td>24K Hallmarked Solid Gold</td>
+                                        <td>${metal}</td>
                                     </tr>
                                     <tr>
                                         <td>Average Weight</td>
-                                        <td>48.50 grams</td>
+                                        <td>${weight}</td>
                                     </tr>
                                     <tr>
                                         <td>Certification</td>
-                                        <td>BIS Hallmark & GIA Certified</td>
+                                        <td>${cert}</td>
                                     </tr>
                                 </tbody>
                             </table>

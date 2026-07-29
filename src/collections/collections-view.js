@@ -53,8 +53,8 @@ export class CollectionsView {
                             <div class="collections-hero-visual-frame" data-motion="card-lift">
                                 <div class="collections-visual-inner">
                                     <picture>
-                                        <source srcset="src/assets/collections/royal-gold.jpg" media="(min-width: 768px)">
-                                        <img src="src/assets/collections/royal-gold.jpg" alt="Mira Jewellers Fine Gold Collection" class="collections-hero-img" loading="eager" fetchpriority="high" decoding="async">
+                                        <source srcset="/src/assets/collections/royal-gold.jpg" media="(min-width: 768px)">
+                                        <img src="/src/assets/collections/royal-gold.jpg" alt="Mira Jewellers Fine Gold Collection" class="collections-hero-img" loading="eager" fetchpriority="high" decoding="async">
                                     </picture>
                                     <div class="collections-visual-badge">
                                         <span class="badge-num">100%</span>
@@ -87,7 +87,7 @@ export class CollectionsView {
                             ${featuredCategories.map((cat, idx) => `
                                 <article class="collections-card-editorial ${idx % 3 === 0 ? 'card-large' : ''}" data-collection-id="${cat.id}" data-motion="card-reveal">
                                     <div class="card-image-wrapper">
-                                        <img src="${cat.heroImage}" alt="${cat.title}" class="card-img-primary" loading="lazy" decoding="async">
+                                        <img src="${cat.image}" alt="${cat.title}" class="card-img-primary" loading="lazy" decoding="async">
                                         <div class="card-overlay-gradient" aria-hidden="true"></div>
                                         <span class="card-badge">${cat.badge}</span>
                                     </div>
@@ -110,7 +110,7 @@ export class CollectionsView {
                     <div class="container">
                         <div class="heritage-story-layout">
                             <div class="heritage-story-image" data-motion="image-reveal">
-                                <img src="src/assets/collections/the-bridal-heritage.jpg" alt="Master Craftsman sculpturing 24K Gold" loading="lazy" decoding="async">
+                                <img src="/src/assets/collections/the-bridal-heritage.jpg" alt="Master Craftsman sculpturing 24K Gold" loading="lazy" decoding="async">
                                 <div class="story-image-overlay" aria-hidden="true"></div>
                             </div>
                             <div class="heritage-story-content" data-motion="text-reveal">
@@ -200,7 +200,7 @@ export class CollectionsView {
 
                 <!-- 1. EDITORIAL HERO FOR CATEGORY -->
                 <section class="category-editorial-hero" aria-labelledby="category-hero-title" data-motion="hero-reveal">
-                    <div class="category-hero-bg-overlay" style="background-image: url('${category.heroImage}');" aria-hidden="true"></div>
+                    <div class="category-hero-bg-overlay" style="background-image: url('${category.image}');" aria-hidden="true"></div>
                     <div class="container">
                         <div class="category-hero-inner">
                             <span class="category-hero-badge">${category.badge}</span>
@@ -222,7 +222,7 @@ export class CollectionsView {
                                 <blockquote class="category-quote">&ldquo;${category.story.quote}&rdquo;</blockquote>
                             </div>
                             <div class="category-banner-card" data-motion="card-lift">
-                                <div class="banner-card-img" style="background-image: url('${category.heroImage}');">
+                                <div class="banner-card-img" style="background-image: url('${category.image}');">
                                     <div class="banner-card-overlay" aria-hidden="true"></div>
                                 </div>
                                 <div class="banner-card-content">
@@ -327,7 +327,7 @@ export class CollectionsView {
                         <div class="related-grid">
                             ${categories.filter(c => c.id !== category.id).slice(0, 3).map(c => `
                                 <a href="${c.route}" class="related-card" data-motion="card-lift">
-                                    <div class="related-card-img" style="background-image: url('${c.heroImage}');"></div>
+                                    <div class="related-card-img" style="background-image: url('${c.image}');"></div>
                                     <div class="related-card-content">
                                         <h4>${c.title}</h4>
                                         <span>Explore Category &rarr;</span>
@@ -360,7 +360,7 @@ export class CollectionsView {
 
                     <div class="quick-view-grid">
                         <div class="quick-view-media">
-                            <img src="${product.media?.primary || product.imagePrimary}" alt="${product.title}">
+                            <img src="${product.image}" alt="${product.title}">
                         </div>
                         <div class="quick-view-info">
                             <span class="quick-view-tag">${product.purity || '999 Fine Gold'} | ${product.metal || '24K Gold'}</span>

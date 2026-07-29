@@ -30,6 +30,10 @@ export class CollectionsController {
 
         this.setupRoutes();
         this.bindEvents();
+
+        if (Array.isArray(this.config.products)) {
+            this.registry.register(this.config.products);
+        }
     }
 
     /**

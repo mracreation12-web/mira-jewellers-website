@@ -129,14 +129,15 @@ export class ProductModel {
         this.bestSeller = Boolean(raw.bestSeller ?? raw.bestseller ?? false);
         this.limitedEdition = Boolean(raw.limitedEdition ?? false);
 
+        // Canonical Image Property
+        const rawImg = String(raw.image || raw.media?.primary || '/src/assets/collections/royal-gold.jpg');
+        this.image = rawImg.startsWith('/') || rawImg.startsWith('http') || rawImg.startsWith('data:') ? rawImg : '/' + rawImg;
+
         // Media Assets
         this.media = {
-            primary: String(raw.media?.primary || raw.image || 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1200&q=85'),
-            secondary: String(raw.media?.secondary || raw.hoverImage || raw.media?.primary || raw.image || 'https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=1200&q=85'),
-            gallery: Array.isArray(raw.media?.gallery) ? raw.media.gallery : [
-                String(raw.media?.primary || raw.image || 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1200&q=85'),
-                String(raw.media?.secondary || raw.hoverImage || 'https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=1200&q=85')
-            ]
+            primary: this.image,
+            secondary: this.image,
+            gallery: [this.image]
         };
 
         // Configurable Variants

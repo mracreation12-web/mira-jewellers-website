@@ -4,7 +4,7 @@
  */
 
 export class ProductMediaManager {
-    static DEFAULT_FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1200&q=85';
+    static DEFAULT_FALLBACK_IMAGE = '/src/assets/collections/royal-gold.jpg';
 
     /**
      * Resolves complete media stack for a product entity.
@@ -23,12 +23,14 @@ export class ProductMediaManager {
             };
         }
 
-        const rawMedia = product.media || {};
-        const primary = rawMedia.primary || product.image || ProductMediaManager.DEFAULT_FALLBACK_IMAGE;
-        const secondary = rawMedia.secondary || product.hoverImage || primary;
-        const gallery = Array.isArray(rawMedia.gallery) && rawMedia.gallery.length > 0 ? rawMedia.gallery : [primary, secondary];
+        let primary = product.image || product.media?.primary || ProductMediaManager.DEFAULT_FALLBACK_IMAGE;
+        if (primary && !primary.startsWith('/') && !primary.startsWith('http') && !primary.startsWith('data:')) {
+            primary = '/' + primary;
+        }
+        const secondary = primary;
+        const gallery = [primary];
         const videos = Array.isArray(product.videos) ? product.videos : [];
-        const view360 = rawMedia.view360 || null;
+        const view360 = product.media?.view360 || null;
 
         return {
             primary,

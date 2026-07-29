@@ -29,7 +29,7 @@ export const COLLECTIONS_CONFIG = {
                 keywords: 'bridal jewellery, gold bridal set, kundan choker, bridal jhumkas, hallmarked bridal gold'
             },
             badge: 'Heritage Collection',
-            heroImage: 'src/assets/collections/the-bridal-heritage.jpg',
+            image: '/src/assets/collections/the-bridal-heritage.jpg',
             story: {
                 heading: 'A Legacy of Eternal Vows',
                 text: 'Every bridal piece from Mira Jewellers is an embodiment of traditional Indian grandeur and modern structural mastery. Sculpted by master artisans over hundreds of hours.',
@@ -55,7 +55,7 @@ export const COLLECTIONS_CONFIG = {
                 keywords: 'gold jewellery, 24k gold necklace, 22k gold bangles, gold jhumkas, hallmarked gold'
             },
             badge: 'BIS 100% Hallmarked',
-            heroImage: 'src/assets/collections/royal-gold.jpg',
+            image: '/src/assets/collections/royal-gold.jpg',
             story: {
                 heading: 'Pure Gold, Unmatched Brilliance',
                 text: 'Forged with exact precision, our gold collections balance structural lightness with ancient hand-carving techniques.',
@@ -81,7 +81,7 @@ export const COLLECTIONS_CONFIG = {
                 keywords: 'diamond solitaires, solitaire ring, diamond jhumka, polki necklace, certified diamonds'
             },
             badge: 'VVS-VS Certified',
-            heroImage: 'src/assets/collections/diamond-solitaires.jpg',
+            image: '/src/assets/collections/diamond-solitaires.jpg',
             story: {
                 heading: 'Precision Cut, Infinite Reflection',
                 text: 'Selected for flawless clarity and color, our diamonds are hand-set by master stone setters.',
@@ -107,7 +107,7 @@ export const COLLECTIONS_CONFIG = {
                 keywords: 'gold jhumkas, diamond earrings, chandbalis, gold studs, drop earrings'
             },
             badge: 'Signature Line',
-            heroImage: 'src/assets/collections/bengal-flora.jpg',
+            image: '/src/assets/collections/bengal-flora.jpg',
             story: {
                 heading: 'Sculpted for Elegance',
                 text: 'Designed with ergonomic balance to provide comfortable all-day wear without compromising opulent silhouette.',
@@ -133,7 +133,7 @@ export const COLLECTIONS_CONFIG = {
                 keywords: 'gold rings, diamond rings, solitaire ring, engagement band, gold cocktail ring'
             },
             badge: 'Custom Sizing',
-            heroImage: 'src/assets/bridal/imperial-bridal-ring.png',
+            image: '/src/assets/bridal/imperial-bridal-ring.png',
             story: {
                 heading: 'Circles of Distinction',
                 text: 'Handcrafted to sit comfortably against the skin while exhibiting breathtaking architectural dimension.',
@@ -159,7 +159,7 @@ export const COLLECTIONS_CONFIG = {
                 keywords: 'gold necklace, gold choker, temple haar, kundan necklace, diamond pendant'
             },
             badge: 'Masterpiece Grade',
-            heroImage: 'src/assets/bridal/signature-bridal-necklace.jpg',
+            image: '/src/assets/bridal/signature-bridal-necklace.jpg',
             story: {
                 heading: 'Grace Around the Neck',
                 text: 'Harmonious weight distribution and hand-strung pearls create an unforgettable neckline drape.',
@@ -185,7 +185,7 @@ export const COLLECTIONS_CONFIG = {
                 keywords: 'gold bangles, gold kada, diamond bracelet, gold kada pair, hallmark bangles'
             },
             badge: 'Artisanal Filigree',
-            heroImage: 'src/assets/bridal/classic-bridal-kadas.jpg',
+            image: '/src/assets/bridal/classic-bridal-kadas.jpg',
             story: {
                 heading: 'Rhythm in Motion',
                 text: 'The resonant sound and tactile glow of solid gold bangles, polished to a glass mirror finish.',
@@ -211,7 +211,7 @@ export const COLLECTIONS_CONFIG = {
                 keywords: 'sterling silver, 925 silver, silver jewellery, silver payal, silver puja set'
             },
             badge: '925 Certified',
-            heroImage: 'src/assets/collections/diamond-solitaires.jpg',
+            image: '/src/assets/collections/diamond-solitaires.jpg',
             story: {
                 heading: 'Moonlit Splendor',
                 text: 'Tarnish-resistant 925 silver crafted with antique oxide finishes and sparkling zircon accents.',
@@ -237,7 +237,7 @@ export const COLLECTIONS_CONFIG = {
                 keywords: 'daily wear gold, lightweight jewellery, office wear gold, minimal diamond studs'
             },
             badge: 'Lightweight & Comfort',
-            heroImage: 'src/assets/collections/royal-gold.jpg',
+            image: '/src/assets/collections/royal-gold.jpg',
             story: {
                 heading: 'Everyday Indulgence',
                 text: 'Feather-light engineering ensures you look effortless from morning meetings to evening dinners.',
@@ -263,7 +263,7 @@ export const COLLECTIONS_CONFIG = {
                 keywords: "mens gold chain, mens kada, gold signet ring, gold cufflinks, mens jewellery"
             },
             badge: 'Solid Weight',
-            heroImage: 'src/assets/bridal/imperial-bridal-ring.png',
+            image: '/src/assets/bridal/imperial-bridal-ring.png',
             story: {
                 heading: 'Bold Character, Unyielding Gold',
                 text: 'Clean geometry, substantial gram weights, and refined matte textures crafted for discerning gentlemen.',
@@ -289,7 +289,7 @@ export const COLLECTIONS_CONFIG = {
                 keywords: 'baby gold kada, gold nazariya, kids gold earrings, baby silver anklet'
             },
             badge: 'Safe & Smooth Edge',
-            heroImage: 'src/assets/bridal/classic-bridal-kadas.jpg',
+            image: '/src/assets/bridal/classic-bridal-kadas.jpg',
             story: {
                 heading: 'Blessings Encased in Gold',
                 text: 'Smooth rounded contours with zero sharp edges, designed with hypoallergenic purity for sensitive skin.',
@@ -315,7 +315,7 @@ export const COLLECTIONS_CONFIG = {
                 keywords: 'gold coins, anniversary gift, wedding gift jewellery, silver gift articles'
             },
             badge: 'Luxury Gift Packaging',
-            heroImage: 'src/assets/collections/the-bridal-heritage.jpg',
+            image: '/src/assets/collections/the-bridal-heritage.jpg',
             story: {
                 heading: 'Memories Cast in Precious Metal',
                 text: 'Packaged in handcrafted velvet cases with personalized certification and authenticity seals.',
@@ -332,7 +332,123 @@ export const COLLECTIONS_CONFIG = {
     // Product Database catalog
     products: [
         {
+            id: 'bridal-necklace-1',
+            slug: 'bridal-necklace-1',
+            sku: 'MIRA-BR-NECK-01',
+            categoryId: 'bridal',
+            title: 'Bridal Necklace 1',
+            subtitle: '24K Solid Gold with Antique Kundan',
+            price: 425000,
+            originalPrice: 485000,
+            purity: '24K BIS Hallmark',
+            metal: 'Yellow Gold',
+            weight: '92.0 g',
+            inStock: true,
+            isNew: true,
+            isLimited: true,
+            rating: 5.0,
+            reviewsCount: 18,
+            image: '/src/assets/bridal/signature-bridal-necklace.jpg'
+        },
+        {
+            id: 'bridal-kada-1',
+            slug: 'bridal-kada-1',
+            sku: 'MIRA-BR-KADA-01',
+            categoryId: 'bridal',
+            title: 'Bridal Kada 1',
+            subtitle: 'Carved 24K Solid Gold Antique Pair',
+            price: 275000,
+            originalPrice: 295000,
+            purity: '24K BIS Hallmark',
+            metal: 'Yellow Gold',
+            weight: '68.5 g',
+            inStock: true,
+            isNew: true,
+            isLimited: true,
+            rating: 4.9,
+            reviewsCount: 14,
+            image: '/src/assets/bridal/classic-bridal-kadas.jpg'
+        },
+        {
+            id: 'bridal-ring-1',
+            slug: 'bridal-ring-1',
+            sku: 'MIRA-BR-RING-01',
+            categoryId: 'bridal',
+            title: 'Bridal Ring 1',
+            subtitle: '3.5 Carat Oval Solitaire Set in Platinum & Rose Gold',
+            price: 1290000,
+            originalPrice: 1450000,
+            purity: 'Platinum 950 & VVS Diamond',
+            metal: 'Platinum',
+            weight: '8.4 g',
+            inStock: true,
+            isNew: true,
+            isLimited: true,
+            rating: 5.0,
+            reviewsCount: 19,
+            image: '/src/assets/bridal/imperial-bridal-ring.png'
+        },
+        {
+            id: 'gold-necklace-1',
+            slug: 'gold-necklace-1',
+            sku: 'MIRA-GD-NECK-01',
+            categoryId: 'gold',
+            title: 'Gold Necklace 1',
+            subtitle: 'Intricate Nature Leaf Filigree Pattern',
+            price: 195000,
+            originalPrice: 210000,
+            purity: '22K BIS Hallmark',
+            metal: 'Yellow Gold',
+            weight: '48.0 g',
+            inStock: true,
+            isNew: true,
+            isLimited: false,
+            rating: 4.9,
+            reviewsCount: 26,
+            image: '/src/assets/collections/signature-gold-necklace.jpg'
+        },
+        {
+            id: 'gold-kada-1',
+            slug: 'gold-kada-1',
+            sku: 'MIRA-GD-KADA-01',
+            categoryId: 'gold',
+            title: 'Gold Kada 1',
+            subtitle: 'Embossed Temple Gold Kada in 24K Purity',
+            price: 185000,
+            originalPrice: 210000,
+            purity: '24K BIS Hallmark',
+            metal: 'Yellow Gold',
+            weight: '46.5 g',
+            inStock: true,
+            isNew: true,
+            isLimited: false,
+            rating: 4.95,
+            reviewsCount: 28,
+            image: '/src/assets/collections/classic-gold-kadas.jpg'
+        },
+        {
+            id: 'gold-ring-1',
+            slug: 'gold-ring-1',
+            sku: 'MIRA-GD-RING-01',
+            categoryId: 'gold',
+            title: 'Gold Ring 1',
+            subtitle: '22K Gold Imperial Statement Cocktail Ring',
+            price: 95000,
+            originalPrice: 105000,
+            purity: '22K BIS Hallmark',
+            metal: 'Yellow Gold',
+            weight: '14.8 g',
+            inStock: true,
+            isNew: false,
+            isLimited: false,
+            rating: 4.88,
+            reviewsCount: 22,
+            image: '/src/assets/collections/imperial-gold-ring.jpg'
+        },
+        {
             id: 'prod-bridal-01',
+            slug: 'the-nizam-heritage-bridal-set',
+            sku: 'MIRA-BR-NIZAM-01',
             categoryId: 'bridal',
             title: 'The Nizam Heritage Bridal Set',
             subtitle: '24K Solid Gold with Antique Kundan',
@@ -346,11 +462,12 @@ export const COLLECTIONS_CONFIG = {
             isLimited: true,
             rating: 5.0,
             reviewsCount: 18,
-            imagePrimary: 'src/assets/bridal/signature-bridal-necklace.jpg',
-            imageHover: 'src/assets/collections/the-bridal-heritage.jpg'
+            image: '/src/assets/bridal/signature-bridal-necklace.jpg'
         },
         {
             id: 'prod-bridal-02',
+            slug: 'royal-temple-peacock-haar',
+            sku: 'MIRA-BR-HAAR-02',
             categoryId: 'bridal',
             title: 'Royal Temple Peacock Haar',
             subtitle: 'Hand-carved Temple Motif Necklace',
@@ -364,11 +481,12 @@ export const COLLECTIONS_CONFIG = {
             isLimited: true,
             rating: 4.9,
             reviewsCount: 24,
-            imagePrimary: 'src/assets/collections/the-bridal-heritage.jpg',
-            imageHover: 'src/assets/bridal/signature-bridal-necklace.jpg'
+            image: '/src/assets/collections/the-bridal-heritage.jpg'
         },
         {
             id: 'prod-gold-01',
+            slug: 'imperial-sun-temple-kada-pair',
+            sku: 'MIRA-GD-SUN-01',
             categoryId: 'gold',
             title: 'Imperial Sun Temple Kada Pair',
             subtitle: 'Embossed Solid Gold Bangle Set',
@@ -382,11 +500,12 @@ export const COLLECTIONS_CONFIG = {
             isLimited: false,
             rating: 4.8,
             reviewsCount: 31,
-            imagePrimary: 'src/assets/collections/classic-gold-kadas.jpg',
-            imageHover: 'src/assets/collections/royal-gold.jpg'
+            image: '/src/assets/collections/classic-gold-kadas.jpg'
         },
         {
             id: 'prod-gold-02',
+            slug: 'bengal-flora-filigree-choker',
+            sku: 'MIRA-GD-FLORA-02',
             categoryId: 'gold',
             title: 'Bengal Flora Filigree Choker',
             subtitle: 'Intricate Nature Leaf Pattern',
@@ -400,11 +519,12 @@ export const COLLECTIONS_CONFIG = {
             isLimited: false,
             rating: 4.9,
             reviewsCount: 15,
-            imagePrimary: 'src/assets/collections/bengal-flora.jpg',
-            imageHover: 'src/assets/collections/royal-gold.jpg'
+            image: '/src/assets/collections/signature-gold-necklace.jpg'
         },
         {
             id: 'prod-diamond-01',
+            slug: 'the-imperial-35-carat-solitaire',
+            sku: 'MIRA-DM-SOL-01',
             categoryId: 'diamond',
             title: 'The Imperial 3.5 Carat Solitaire',
             subtitle: 'Oval Cut VVS1 Diamond in Platinum',
@@ -418,11 +538,12 @@ export const COLLECTIONS_CONFIG = {
             isLimited: true,
             rating: 5.0,
             reviewsCount: 9,
-            imagePrimary: 'src/assets/bridal/imperial-bridal-ring.png',
-            imageHover: 'src/assets/collections/diamond-solitaires.jpg'
+            image: '/src/assets/bridal/imperial-bridal-ring.png'
         },
         {
             id: 'prod-diamond-02',
+            slug: 'cascade-solitaire-diamond-necklace',
+            sku: 'MIRA-DM-CASC-02',
             categoryId: 'diamond',
             title: 'Cascade Solitaire Diamond Necklace',
             subtitle: 'Brilliant Round Cut Diamond Strand',
@@ -436,11 +557,12 @@ export const COLLECTIONS_CONFIG = {
             isLimited: true,
             rating: 4.9,
             reviewsCount: 12,
-            imagePrimary: 'src/assets/collections/diamond-solitaires.jpg',
-            imageHover: 'src/assets/bridal/imperial-bridal-ring.png'
+            image: '/src/assets/collections/diamond-solitaires.jpg'
         },
         {
             id: 'prod-earrings-01',
+            slug: 'royal-peacock-kundan-chandbalis',
+            sku: 'MIRA-ER-PEA-01',
             categoryId: 'earrings',
             title: 'Royal Peacock Kundan Chandbalis',
             subtitle: 'Enamelled Gold & Pearl Drop Earrings',
@@ -454,11 +576,12 @@ export const COLLECTIONS_CONFIG = {
             isLimited: false,
             rating: 4.9,
             reviewsCount: 42,
-            imagePrimary: 'src/assets/collections/bengal-flora.jpg',
-            imageHover: 'src/assets/bridal/signature-bridal-necklace.jpg'
+            image: '/src/assets/collections/bengal-flora.jpg'
         },
         {
             id: 'prod-rings-01',
+            slug: 'the-eternal-lotus-ruby-band',
+            sku: 'MIRA-RG-LOT-01',
             categoryId: 'rings',
             title: 'The Eternal Lotus Ruby Band',
             subtitle: '22K Gold Petal Band with Central Ruby',
@@ -472,11 +595,12 @@ export const COLLECTIONS_CONFIG = {
             isLimited: false,
             rating: 4.8,
             reviewsCount: 29,
-            imagePrimary: 'src/assets/bridal/imperial-bridal-ring.png',
-            imageHover: 'src/assets/collections/diamond-solitaires.jpg'
+            image: '/src/assets/collections/imperial-gold-ring.jpg'
         },
         {
             id: 'prod-necklaces-01',
+            slug: 'grand-royal-queen-haar',
+            sku: 'MIRA-NK-QUEEN-01',
             categoryId: 'necklaces',
             title: 'Grand Royal Queen Haar',
             subtitle: 'Multi-strand Pearl & Gold Choker',
@@ -490,11 +614,12 @@ export const COLLECTIONS_CONFIG = {
             isLimited: true,
             rating: 5.0,
             reviewsCount: 19,
-            imagePrimary: 'src/assets/bridal/signature-bridal-necklace.jpg',
-            imageHover: 'src/assets/collections/the-bridal-heritage.jpg'
+            image: '/src/assets/collections/the-bridal-heritage.jpg'
         },
         {
             id: 'prod-bangles-01',
+            slug: 'elephant-head-antique-gold-kada-pair',
+            sku: 'MIRA-BG-ELEP-01',
             categoryId: 'bangles',
             title: 'Elephant Head Antique Gold Kada Pair',
             subtitle: '24K Solid Gold Sculpted Bangles',
@@ -508,11 +633,12 @@ export const COLLECTIONS_CONFIG = {
             isLimited: true,
             rating: 4.9,
             reviewsCount: 14,
-            imagePrimary: 'src/assets/bridal/classic-bridal-kadas.jpg',
-            imageHover: 'src/assets/collections/royal-gold.jpg'
+            image: '/src/assets/bridal/classic-bridal-kadas.jpg'
         },
         {
             id: 'prod-silver-01',
+            slug: 'oxidized-royal-silver-necklace-set',
+            sku: 'MIRA-SV-TRIB-01',
             categoryId: 'silver',
             title: 'Oxidized Royal Silver Necklace Set',
             subtitle: '925 Sterling Silver Tribal Motif',
@@ -526,11 +652,12 @@ export const COLLECTIONS_CONFIG = {
             isLimited: false,
             rating: 4.7,
             reviewsCount: 56,
-            imagePrimary: 'src/assets/collections/diamond-solitaires.jpg',
-            imageHover: 'src/assets/bridal/imperial-bridal-ring.png'
+            image: '/src/assets/collections/diamond-solitaires.jpg'
         },
         {
             id: 'prod-daily-01',
+            slug: 'minimal-geometric-italian-gold-chain',
+            sku: 'MIRA-DL-ITAL-01',
             categoryId: 'daily-wear',
             title: 'Minimal Geometric Italian Gold Chain',
             subtitle: 'Sleek Lightweight 18K Chain',
@@ -544,11 +671,12 @@ export const COLLECTIONS_CONFIG = {
             isLimited: false,
             rating: 4.8,
             reviewsCount: 68,
-            imagePrimary: 'src/assets/collections/royal-gold.jpg',
-            imageHover: 'src/assets/collections/bengal-flora.jpg'
+            image: '/src/assets/collections/royal-gold.jpg'
         },
         {
             id: 'prod-men-01',
+            slug: 'the-commander-onyx-signet-ring',
+            sku: 'MIRA-MN-ONYX-01',
             categoryId: 'men',
             title: 'The Commander Onyx Signet Ring',
             subtitle: 'Heavy 24K Gold Ring with Onyx Inlay',
@@ -562,11 +690,12 @@ export const COLLECTIONS_CONFIG = {
             isLimited: false,
             rating: 4.9,
             reviewsCount: 22,
-            imagePrimary: 'src/assets/bridal/imperial-bridal-ring.png',
-            imageHover: 'src/assets/collections/royal-gold.jpg'
+            image: '/src/assets/collections/imperial-gold-ring.jpg'
         },
         {
             id: 'prod-kids-01',
+            slug: 'royal-protection-black-coral-nazariya',
+            sku: 'MIRA-KD-NAZ-01',
             categoryId: 'kids',
             title: 'Royal Protection Black Coral Nazariya',
             subtitle: '22K Gold & Black Bead Baby Bracelet Pair',
@@ -580,11 +709,12 @@ export const COLLECTIONS_CONFIG = {
             isLimited: false,
             rating: 5.0,
             reviewsCount: 38,
-            imagePrimary: 'src/assets/bridal/classic-bridal-kadas.jpg',
-            imageHover: 'src/assets/collections/royal-gold.jpg'
+            image: '/src/assets/bridal/classic-bridal-kadas.jpg'
         },
         {
             id: 'prod-gifts-01',
+            slug: 'lakshmi-ganesh-24k-pure-gold-coin-10g',
+            sku: 'MIRA-GF-COIN-01',
             categoryId: 'gifts',
             title: 'Lakshmi-Ganesh 24K Pure Gold Coin (10g)',
             subtitle: '999.9 Fine Gold Certified Coin',
@@ -598,8 +728,7 @@ export const COLLECTIONS_CONFIG = {
             isLimited: true,
             rating: 5.0,
             reviewsCount: 84,
-            imagePrimary: 'src/assets/collections/the-bridal-heritage.jpg',
-            imageHover: 'src/assets/bridal/signature-bridal-necklace.jpg'
+            image: '/src/assets/collections/royal-gold.jpg'
         }
     ]
 };
