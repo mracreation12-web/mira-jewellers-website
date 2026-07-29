@@ -1,0 +1,13 @@
+export { ProductModel } from './product-model.js';
+export { ProductRegistry } from './product-registry.js';
+export { ProductRepository } from './product-repository.js';
+export { ProductDomain } from './product-domain.js';
+export { ProductCardComponent } from './product-card.js';
+export { ProductLoader } from './product-loader.js';
+export { ProductBadgeSystem } from './product-badge.js';
+export { ProductPricingEngine } from './product-pricing.js';
+export { ProductVariantEngine } from './product-variant.js';
+export { ProductMediaManager } from './product-media.js';
+export { ProductInventoryManager } from './product-inventory.js';
+export { ProductMetadataManager } from './product-metadata.js';
+export { CANONICAL_PRODUCT_FIXTURES } from './product-fixtures.js';
