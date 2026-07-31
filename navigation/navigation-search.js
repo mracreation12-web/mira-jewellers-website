@@ -56,7 +56,7 @@ export class NavigationSearch {
                                 <li><a href="/bridal-jewellery" class="search-list-link">Bridal Sets</a></li>
                                 <li><a href="/gold-fine-jewellery" class="search-list-link">24K Hallmarked Gold</a></li>
                                 <li><a href="/collections" class="search-list-link">Heritage Collection</a></li>
-                                <li><a href="/solitaires" class="search-list-link">Diamond Solitaires</a></li>
+                                <li><a href="/solitaires" class="search-list-link">Silver Solitaires</a></li>
                             </ul>
                         </div>
                         <div class="search-section">

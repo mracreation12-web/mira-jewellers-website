@@ -72,16 +72,16 @@ export const COLLECTIONS_CONFIG = {
             slug: 'diamond',
             route: '/collections/diamond',
             alternateRoutes: ['/diamond-jewellery'],
-            title: 'Diamond Solitaires',
-            tagline: 'High-Clarity Certified Solitaires & Polki',
-            heroDescription: 'Rare, ethically sourced natural diamonds cut with mathematical precision to maximize brilliance.',
+            title: 'Silver Solitaires',
+            tagline: 'High-Clarity Certified Silver Solitaires',
+            heroDescription: 'Premium 925 Sterling Silver jewellery crafted for everyday elegance.',
             meta: {
-                title: 'Diamond Solitaires & Fine Jewellery | Mira Jewellers',
-                description: 'Certified solitaire rings, diamond necklaces, and artisan Polki earrings designed to captivate.',
-                keywords: 'diamond solitaires, solitaire ring, diamond jhumka, polki necklace, certified diamonds'
+                title: 'Silver Solitaires & Fine Jewellery | Mira Jewellers',
+                description: 'Elegant 925 Sterling Silver jewellery crafted with timeless sophistication.',
+                keywords: 'silver solitaires, sterling silver, silver rings, silver necklace, 925 silver'
             },
-            badge: 'VVS-VS Certified',
-            image: '/src/assets/collections/diamond-solitaires.jpg',
+            badge: '925 Sterling Silver',
+            image: '/src/assets/collections/silver-solitaires.jpg',
             story: {
                 heading: 'Precision Cut, Infinite Reflection',
                 text: 'Selected for flawless clarity and color, our diamonds are hand-set by master stone setters.',

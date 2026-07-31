@@ -106,13 +106,13 @@ export class NavigationRouter {
                     </div>
                     <div class="collection-card" data-route="/collections/diamond">
                         <div class="collection-card-img" style="position: relative; overflow: hidden;">
-                            <img src="src/assets/collections/diamond-solitaires.jpg" alt="Diamond Solitaires – Mira Jewellers" style="width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.6s ease;" loading="lazy" decoding="async" />
+                            <img src="src/assets/collections/silver-solitaires.jpg" alt="Silver Solitaires – Mira Jewellers" style="width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.6s ease;" loading="lazy" decoding="async" />
                             <div class="gold-ring-pattern" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.7) 100%);"></div>
                         </div>
                         <div class="collection-card-info">
-                            <h3>DIAMOND SOLITAIRES</h3>
-                            <p>Precious custom-cut diamonds designed to enchant.</p>
-                            <a href="/collections/diamond" class="luxury-card-cta">Explore Diamonds</a>
+                            <h3>SILVER SOLITAIRES</h3>
+                            <p>Elegant 925 Sterling Silver jewellery crafted with timeless sophistication.</p>
+                            <a href="/collections/diamond" class="luxury-card-cta">Explore Silver</a>
                         </div>
                     </div>
                     <div class="collection-card" data-route="/collections/flora">
@@ -135,10 +135,11 @@ export class NavigationRouter {
             const isBridal = name.toLowerCase().includes('bridal');
             const isGold = name.toLowerCase().includes('gold');
             const isDiamond = name.toLowerCase().includes('diamond');
+            const isSilver = name.toLowerCase().includes('silver');
             
             const imgNecklace = isGold
                 ? 'src/assets/collections/signature-gold-necklace.jpg'
-                : 'src/assets/bridal/signature-bridal-necklace.jpg';
+                : (isSilver ? 'src/assets/collections/signature-silver-necklace.jpg' : 'src/assets/bridal/signature-bridal-necklace.jpg');
                 
             const altNecklace = isBridal
                 ? 'Signature Bridal Gold Necklace – Mira Jewellers'
@@ -146,7 +147,7 @@ export class NavigationRouter {
 
             const imgKada = isGold
                 ? 'src/assets/collections/classic-gold-kadas.jpg'
-                : 'src/assets/bridal/classic-bridal-kadas.jpg';
+                : (isSilver ? 'src/assets/collections/classic-silver-kadas.jpg' : 'src/assets/bridal/classic-bridal-kadas.jpg');
                 
             const altKada = isBridal
                 ? 'Classic Bridal Gold Kadas – Mira Jewellers'
@@ -154,7 +155,7 @@ export class NavigationRouter {
 
             const imgRing = isGold
                 ? 'src/assets/collections/imperial-gold-ring.jpg'
-                : 'src/assets/bridal/imperial-bridal-ring.png';
+                : (isSilver ? 'src/assets/collections/imperial-silver-ring.jpg' : 'src/assets/bridal/imperial-bridal-ring.png');
 
             const altRing = isBridal
                 ? 'Imperial Bridal Diamond Ring – Mira Jewellers'
@@ -229,11 +230,11 @@ export class NavigationRouter {
         }, () => generateSubCollection('Gold', 'Elegant everyday wear and statement pieces in pure solid gold.'));
 
         this.registerRoute('/collections/diamond', {
-            title: 'Premium Diamond Solitaires | Mira Jewellers',
-            description: 'Explore designer rings, pendants, and bracelets embedded with premium cut diamonds.',
-            keywords: 'diamond rings, solitaire pendants, diamond jhumkas',
-            breadcrumb: 'Diamond Collection'
-        }, () => generateSubCollection('Diamond', 'Exquisite stones crafted to catch light and catch eyes.'));
+            title: 'Silver Solitaires | Mira Jewellers',
+            description: 'Explore designer rings, pendants, and bracelets crafted in 925 sterling silver.',
+            keywords: 'silver rings, solitaire pendants, silver jewellery',
+            breadcrumb: 'Silver Collection'
+        }, () => generateSubCollection('Silver', 'Premium 925 Sterling Silver jewellery crafted for everyday elegance.'));
 
         this.registerRoute('/bridal-jewellery', {
             title: 'Bridal Jewellery Catalog | Mira Jewellers',
@@ -734,6 +735,27 @@ export class NavigationRouter {
                     title = 'Gold Ring 1';
                     metal = '22K Yellow Gold';
                     weight = '14.8 grams';
+                } else if ((norm.includes('silver') || norm.includes('diamond')) && norm.includes('necklace')) {
+                    img = 'src/assets/collections/signature-silver-necklace.jpg';
+                    title = 'Silver Necklace 1';
+                    metal = '925 Sterling Silver';
+                    weight = '32.0 grams';
+                    sku = 'MIRA-SIL-NECK-01';
+                    desc = 'Handcrafted 925 Sterling Silver necklace designed for timeless elegance.';
+                } else if ((norm.includes('silver') || norm.includes('diamond')) && (norm.includes('kada') || norm.includes('bangle'))) {
+                    img = 'src/assets/collections/classic-silver-kadas.jpg';
+                    title = 'Silver Kada 1';
+                    metal = '925 Sterling Silver';
+                    weight = '42.5 grams';
+                    sku = 'MIRA-SIL-KADA-01';
+                    desc = 'Hand-carved 925 Sterling Silver kadas crafted for everyday sophistication.';
+                } else if ((norm.includes('silver') || norm.includes('diamond')) && norm.includes('ring')) {
+                    img = 'src/assets/collections/imperial-silver-ring.jpg';
+                    title = 'Silver Ring 1';
+                    metal = '925 Sterling Silver';
+                    weight = '7.5 grams';
+                    sku = 'MIRA-SIL-RING-01';
+                    desc = 'Solitaire ring forged in 925 Sterling Silver.';
                 }
 
                 product = {

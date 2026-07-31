@@ -49,7 +49,7 @@ export class CollectionsController {
         this.router.registerRoute('/collections', {
             title: this.config.landing.title,
             description: this.config.landing.heroDescription,
-            keywords: 'jewellery collections, bridal gold, diamond solitaires, fine gold',
+            keywords: 'jewellery collections, bridal gold, silver solitaires, fine gold',
             breadcrumb: 'Collections'
         }, () => this.renderLandingPage());
 
