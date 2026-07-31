@@ -404,6 +404,97 @@
         <!-- ========================================================= -->
         <!-- HERO SECTION END -->
         <!-- ========================================================= -->
+
+        <!-- ========================================================= -->
+        <!-- OWNER SECTION START -->
+        <!-- ========================================================= -->
+        <section class="owner-section" aria-labelledby="owner-heading">
+            <div class="owner-section__container container">
+                <div class="owner-section__layout">
+                    
+                    <!-- Left Side: Photograph -->
+                    <div class="owner-section__media">
+                        <div class="owner-image-wrapper owner-reveal">
+                            <img class="owner-image" 
+                                 src="src/assets/kajal-dutta.jpg" 
+                                 alt="Kajal Dutta, Founder & Proprietor of Mira Jewellers" 
+                                 loading="lazy" 
+                                 decoding="async">
+                            <div class="owner-image-overlay" aria-hidden="true"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Side: Content -->
+                    <div class="owner-section__content">
+                        <div class="owner-info">
+                            <span class="owner-label owner-reveal owner-reveal--delay-1">MEET THE OWNER</span>
+                            <h2 id="owner-heading" class="owner-name owner-reveal owner-reveal--delay-2">Kajal Dutta</h2>
+                            <div class="owner-title-location owner-reveal owner-reveal--delay-3">
+                                <p class="owner-subtitle">Founder & Proprietor, Mira Jewellers</p>
+                                <div class="owner-location-wrap">
+                                    <span class="location-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path>
+                                            <circle cx="12" cy="10" r="3"></circle>
+                                        </svg>
+                                    </span>
+                                    <span class="owner-location">Pua Bagan, Bankura, West Bengal</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="owner-story-divider owner-reveal owner-reveal--delay-3"></div>
+                        
+                        <div class="owner-story owner-reveal owner-reveal--delay-4">
+                            <p class="story-paragraph">
+                                For over four decades, Mira Jewellers has stood as a beacon of trust, authenticity, and master craftsmanship. Guided by the values of purity and enduring family relationships, Kajal Dutta has nurtured a heritage of excellence, ensuring every custom design represents not just absolute artistry, but the timeless emotions and blessings of the families we proudly serve. In our workshops, traditional techniques are preserved and refined, creating certified gold and silver treasures designed to be cherished for generations.
+                            </p>
+                        </div>
+                        
+                        <blockquote class="owner-message owner-reveal owner-reveal--delay-4" aria-label="Founder's Message">
+                            <span class="quote-mark-open" aria-hidden="true">“</span>
+                            <p class="quote-text">
+                                Every piece of jewellery we create carries not only craftsmanship, but also the trust, blessings and emotions of every family we proudly serve.
+                            </p>
+                            <span class="quote-mark-close" aria-hidden="true">”</span>
+                        </blockquote>
+                        
+                        <div class="owner-cta-wrap owner-reveal owner-reveal--delay-4">
+                            <a href="/our-story" class="cta-btn btn-outline owner-cta" role="button">Discover Our Story</a>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+            <script>
+                (function() {
+                    const initObserver = () => {
+                        const reveals = document.querySelectorAll('.owner-reveal');
+                        if (!reveals.length) return;
+                        
+                        const observer = new IntersectionObserver((entries) => {
+                            entries.forEach(entry => {
+                                if (entry.isIntersecting) {
+                                    entry.target.classList.add('in-view');
+                                }
+                            });
+                        }, {
+                            threshold: 0.1,
+                            rootMargin: '0px 0px -50px 0px'
+                        });
+                        
+                        reveals.forEach(el => observer.observe(el));
+                    };
+
+                    if (document.readyState === 'loading') {
+                        document.addEventListener('DOMContentLoaded', initObserver);
+                    } else {
+                        initObserver();
+                    }
+                })();
+            </script>
+        </section>
+        <!-- ========================================================= -->
     </main>
 
     <footer id="site-footer" class="site-footer" role="contentinfo">
