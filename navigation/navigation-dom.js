@@ -24,9 +24,15 @@ export class NavigationDOM {
     _cacheDOM() {
         this.cache.header = this.root;
         this.cache.menuTrigger = this.root.querySelector('#menu-trigger');
-        this.cache.drawerClose = this.root.querySelector('#drawer-close');
-        this.cache.mobileDrawer = this.root.querySelector('#mobile-drawer');
-        this.cache.drawerOverlay = this.root.querySelector('#drawer-overlay');
+        // Drawer and overlay are placed outside header to avoid stacking context issues
+        this.cache.drawerClose = document.querySelector('#drawer-close');
+        this.cache.mobileDrawer = document.querySelector('#mobile-drawer');
+        this.cache.drawerOverlay = document.querySelector('#drawer-overlay');
+        
+        console.log("CACHE DOM - drawerClose:", this.cache.drawerClose);
+        console.log("CACHE DOM - mobileDrawer:", this.cache.mobileDrawer);
+        console.log("CACHE DOM - drawerOverlay:", this.cache.drawerOverlay);
+
         this.cache.siteNavigation = this.root.querySelector('#site-navigation');
         this.cache.navMenu = this.root.querySelector('.nav-menu');
         this.cache.navLinks = Array.from(this.root.querySelectorAll('.nav-link'));

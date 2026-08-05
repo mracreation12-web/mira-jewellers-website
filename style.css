@@ -1269,18 +1269,19 @@ img {
     width: 100%;
     max-width: 400px;
     height: 100vh;
+    height: 100dvh;
     background-color: rgba(255, 255, 255, 0.85);
     backdrop-filter: var(--blur-xl);
     -webkit-backdrop-filter: var(--blur-xl);
     z-index: var(--z-modal);
     transform: translate3d(-100%, 0, 0);
     visibility: hidden;
-    /* Prevent keyboard focus leaks when closed */
-    transition: transform var(--duration-slow) var(--ease-luxury),
-        visibility var(--duration-slow) var(--ease-luxury);
+    pointer-events: none;
+    /* No CSS transition on transform — GSAP exclusively controls the slide animation */
     box-shadow: var(--shadow-xl);
     display: flex;
     flex-direction: column;
+    will-change: transform;
 
     /* Modern Notch and Bezel Safe paddings */
     padding-top: env(safe-area-inset-top, 0px);
@@ -1292,8 +1293,8 @@ img {
 }
 
 .mobile-drawer.active {
-    transform: translate3d(0, 0, 0);
     visibility: visible;
+    pointer-events: auto;
 }
 
 .drawer-header {

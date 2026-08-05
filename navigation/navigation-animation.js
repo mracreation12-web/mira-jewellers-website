@@ -165,19 +165,28 @@ export class NavigationAnimation {
     }
 
     animateDrawerOpen(drawer, overlay) {
+        console.log("NavigationAnimation: animateDrawerOpen() called - drawer:", drawer, "overlay:", overlay);
         if (!drawer || !overlay) return;
 
+        // Kill any existing drawer/overlay tweens to prevent conflicts
+        gsap.killTweensOf(drawer);
+        gsap.killTweensOf(overlay);
+        gsap.killTweensOf(drawer.querySelectorAll('.drawer-link'));
+        gsap.killTweensOf(drawer.querySelector('.drawer-footer'));
+
         const tl = gsap.timeline();
-        drawer.style.visibility = 'visible';
 
         if (this.state.getState().isReducedMotion) {
-            tl.fromTo(overlay, { opacity: 0 }, { opacity: 1, duration: this.tokens.Duration.FAST })
-              .fromTo(drawer, { opacity: 0 }, { opacity: 1, duration: this.tokens.Duration.FAST }, '-=0.1');
+            gsap.set(drawer, { x: 0, xPercent: 0, opacity: 1 });
+            tl.fromTo(overlay, { opacity: 0 }, { opacity: 1, duration: this.tokens.Duration.FAST });
             return;
         }
 
+        // Ensure drawer starts off-screen, fully opaque, and clears any parsed pixel translation from CSS
+        gsap.set(drawer, { x: 0, xPercent: -100, opacity: 1 });
+
         tl.fromTo(overlay, { opacity: 0 }, { opacity: 1, duration: this.tokens.Duration.NORMAL, ease: this.tokens.Ease.LINEAR })
-          .fromTo(drawer, { xPercent: -100 }, { xPercent: 0, duration: this.tokens.Duration.NORMAL, ease: this.tokens.Ease.LUXURY_OUT }, '-=0.3')
+          .to(drawer, { x: 0, xPercent: 0, duration: 0.4, ease: this.tokens.Ease.LUXURY_OUT }, '-=0.3')
           .fromTo(drawer.querySelectorAll('.drawer-link'), { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: this.tokens.Duration.FAST, stagger: 0.04, ease: this.tokens.Ease.LUXURY }, '-=0.2')
           .fromTo(drawer.querySelector('.drawer-footer'), { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: this.tokens.Duration.NORMAL, ease: this.tokens.Ease.LUXURY_OUT }, '-=0.1');
 
@@ -187,21 +196,30 @@ export class NavigationAnimation {
     animateDrawerClose(drawer, overlay, callback) {
         if (!drawer || !overlay) return;
 
+        // Kill any existing drawer/overlay tweens to prevent conflicts
+        gsap.killTweensOf(drawer);
+        gsap.killTweensOf(overlay);
+        gsap.killTweensOf(drawer.querySelectorAll('.drawer-link'));
+        gsap.killTweensOf(drawer.querySelector('.drawer-footer'));
+
         const tl = gsap.timeline({
             onComplete: () => {
-                drawer.style.visibility = 'hidden';
+                // Reset all inline styles GSAP set on children
+                gsap.set(drawer.querySelectorAll('.drawer-link'), { clearProps: 'opacity,x' });
+                const footer = drawer.querySelector('.drawer-footer');
+                if (footer) gsap.set(footer, { clearProps: 'opacity,y' });
                 if (callback) callback();
             }
         });
 
         if (this.state.getState().isReducedMotion) {
-            tl.to(drawer, { opacity: 0, duration: this.tokens.Duration.FAST })
+            tl.to(drawer, { x: 0, xPercent: -100, duration: this.tokens.Duration.FAST })
               .to(overlay, { opacity: 0, duration: this.tokens.Duration.FAST }, '-=0.1');
             return;
         }
 
-        tl.to(drawer, { xPercent: -100, duration: this.tokens.Duration.NORMAL, ease: this.tokens.Ease.LUXURY })
-          .to(overlay, { opacity: 0, duration: this.tokens.Duration.NORMAL, ease: this.tokens.Ease.LINEAR }, '-=0.3');
+        tl.to(drawer, { x: 0, xPercent: -100, duration: 0.35, ease: this.tokens.Ease.LUXURY })
+          .to(overlay, { opacity: 0, duration: this.tokens.Duration.NORMAL, ease: this.tokens.Ease.LINEAR }, '-=0.25');
 
         this.registry.registerTimeline('drawerClose', tl);
     }

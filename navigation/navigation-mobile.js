@@ -22,6 +22,7 @@ export class NavigationMobile {
         const trigger = this.dom.get('menuTrigger');
         const closeBtn = this.dom.get('drawerClose');
         const overlay = this.dom.get('drawerOverlay');
+        const drawer = this.dom.get('mobileDrawer');
 
         if (trigger) {
             trigger.addEventListener('click', (e) => {
@@ -46,6 +47,16 @@ export class NavigationMobile {
             });
         }
 
+        // Close drawer when a menu item is selected
+        if (drawer) {
+            const drawerLinks = drawer.querySelectorAll('.drawer-link');
+            drawerLinks.forEach((link) => {
+                link.addEventListener('click', () => {
+                    this.eventsLayer.emit('navigation:requestDrawerClose');
+                });
+            });
+        }
+
         // Escape closes drawer
         this.eventsLayer.subscribe('navigation:escapePressed', () => {
             if (this.isOpen) {
@@ -62,10 +73,13 @@ export class NavigationMobile {
     }
 
     open() {
+        console.log("NavigationMobile: open() called");
         this.isOpen = true;
         const drawer = this.dom.get('mobileDrawer');
         const trigger = this.dom.get('menuTrigger');
         const overlay = this.dom.get('drawerOverlay');
+        
+        console.log("NavigationMobile: open() elements - drawer:", drawer, "trigger:", trigger, "overlay:", overlay);
 
         if (drawer && trigger && overlay) {
             // Compensate scrollbar width to prevent layout shift

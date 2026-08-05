@@ -3,19 +3,19 @@
  * Master orchestrator initializing and binding all modules.
  */
 
-import { NavigationEvents } from './navigation-events.js';
-import { NavigationDOM } from './navigation-dom.js';
-import { NavigationState } from './navigation-state.js';
-import { NavigationRegistry } from './navigation-registry.js';
-import { NavigationAccessibility } from './navigation-accessibility.js';
-import { NavigationTheme } from './navigation-theme.js';
-import { NavigationResponsive } from './navigation-responsive.js';
-import { NavigationPerformance } from './navigation-performance.js';
-import { NavigationSearch } from './navigation-search.js';
-import { NavigationMegaMenu } from './navigation-mega-menu.js';
-import { NavigationMobile } from './navigation-mobile.js';
-import { NavigationAnimation } from './navigation-animation.js';
-import { NavigationRouter } from './navigation-router.js';
+import { NavigationEvents } from './navigation-events.js?v=2';
+import { NavigationDOM } from './navigation-dom.js?v=2';
+import { NavigationState } from './navigation-state.js?v=2';
+import { NavigationRegistry } from './navigation-registry.js?v=2';
+import { NavigationAccessibility } from './navigation-accessibility.js?v=2';
+import { NavigationTheme } from './navigation-theme.js?v=2';
+import { NavigationResponsive } from './navigation-responsive.js?v=2';
+import { NavigationPerformance } from './navigation-performance.js?v=2';
+import { NavigationSearch } from './navigation-search.js?v=2';
+import { NavigationMegaMenu } from './navigation-mega-menu.js?v=2';
+import { NavigationMobile } from './navigation-mobile.js?v=2';
+import { NavigationAnimation } from './navigation-animation.js?v=2';
+import { NavigationRouter } from './navigation-router.js?v=2';
 import { CollectionsController } from '../src/collections/collections-controller.js';
 
 export class NavigationController {
@@ -170,7 +170,7 @@ export class NavigationController {
             this.animation.animateSearchOpen(this.dom.get('searchOverlay'));
         });
 
-        this.events.subscribe('navigation:searchClose', () => {
+        this.events.subscribe('navigation:searchClosed', () => {
             this.search.close();
             this.animation.animateSearchClose(this.dom.get('searchOverlay'));
         });
@@ -190,7 +190,7 @@ export class NavigationController {
             this.animation.animateDrawerOpen(this.dom.get('mobileDrawer'), this.dom.get('drawerOverlay'));
         });
 
-        this.events.subscribe('navigation:drawerClose', () => {
+        this.events.subscribe('navigation:drawerClosed', () => {
             this.mobile.close();
             this.animation.animateDrawerClose(this.dom.get('mobileDrawer'), this.dom.get('drawerOverlay'));
         });
